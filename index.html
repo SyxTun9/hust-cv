@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUST CV</title>
+<link rel="stylesheet" href="cv.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f2f2f2;
+    }
+
+    header {
+        background-color: #0086b3;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 0;
+        margin: 10px 0;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #0086b3;
+        padding: 5px 10px;
+    }
+
+    nav ul li a.active {
+        background-color: #0086b3;
+        color: white;
+        border-radius: 5px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+        margin-top: 0;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .info-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .info-list li {
+        margin-bottom: 5px;
+    }
+
+    #charts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    #charts > div {
+        flex: 1 1 45%;
+        min-width: 300px;
+        height: 400px;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>HUST CV</h1>
+    <p>Hồ sơ sinh viên Bách Khoa</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#" class="active">Trang chủ</a></li>
+        <li><a href="#">Ngoại khóa</a></li>
+        <li><a href="#">Hướng nghiệp</a></li>
+        <li><a href="#">Học bổng</a></li>
+        <li><a href="#">Chấm điểm</a></li>
+        <li><a href="#">Hành chính</a></li>
+        <li><a href="#">Hồ sơ</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- Thông tin cơ bản -->
+    <div class="card">
+        <div class="avatar">
+            <img src="https://khoinguonsangtao.vn/wp-content/uploads/2022/08/hinh-anh-meo-cam-dao.jpg" alt="Avatar">
+        </div>
+        <h2>Thông tin cơ bản</h2>
+        <ul class="info-list">
+            <li>MS: 20225236</li>
+            <li>Họ tên: Đại học Bách Khoa</li>
+            <li>Lớp: Kỹ thuật máy tính</li>
+            <li>Email trường: tung.hs225236@sis.hust.edu.vn</li>
+            <li>Email cá nhân: sytungho0111@gmail.com</li>
+        </ul>
+    </div>
+
+    <!-- Trạng thái học tập -->
+    <div class="card">
+        <h2>Trạng thái học tập</h2>
+        <ul class="info-list">
+            <li>CPA: 0</li>
+            <li>Nợ: 0 TC</li>
+            <li>Tích lũy: 0 TC</li>
+            <li>Mức cảnh cáo: M0</li>
+            <li>Trình độ: Cử nhân</li>
+        </ul>
+    </div>
+
+    <!-- Thông tin cá nhân & gia đình -->
+    <div class="card">
+        <h2>Thông tin cá nhân & gia đình</h2>
+        <ul class="info-list">
+            <li>Ngày sinh: 01/01/2000</li>
+            <li>Dân tộc: Kinh</li>
+            <li>Giới tính: Nam</li>
+            <li>Địa chỉ thường trú: 1 Đại Cồ Việt</li>
+            <li>Địa chỉ hiện tại: 1 Đại Cồ Việt</li>
+            <li>Họ tên bố: ...</li>
+            <li>Họ tên mẹ: ...</li>
+            <li>Số thẻ bảo hiểm: 123</li>
+        </ul>
+    </div>
+
+    <!-- Biểu đồ học tập & rèn luyện -->
+    <div class="card">
+        <h2>Biểu đồ kết quả</h2>
+        <div id="charts">
+            <div id="chart-learning"></div>
+            <div id="chart-training"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Dữ liệu biểu đồ
+    var dataSeriesLearning = [0, 0, 0, 0];
+    var dataSeriesTraining = [0, 0, 0, 0]; // Hoặc dùng Math.random()
+
+    var optionsLearning = {
+        chart: { type: "bar", height: 400 },
+        series: [{ name: "GPA", data: dataSeriesLearning }],
+        xaxis: { categories: ["202401","202402","202501","202502"] },
+        yaxis: { max: 4, title: { text: "GPA" } }
+    };
+
+    var optionsTraining = {
+        chart: { type: "bar", height: 400 },
+        series: [{ name: "Điểm rèn luyện", data: dataSeriesTraining }],
+        xaxis: { categories: ["202401","202402","202501","202502"] },
+        yaxis: { max: 100, title: { text: "Điểm rèn luyện" } }
+    };
+
+    new ApexCharts(document.querySelector("#chart-learning"), optionsLearning).render();
+    new ApexCharts(document.querySelector("#chart-training"), optionsTraining).render();
+</script>
+
+</body>
+</html>
+
